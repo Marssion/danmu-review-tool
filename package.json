@@ -3,6 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "跨平台（macOS & Windows）弹幕预览、审核与批注修订工作台",
+  "author": "弹幕审核工作台",
   "main": "electron/main.cjs",
   "type": "module",
   "scripts": {
@@ -13,9 +14,9 @@
     "build:singlefile": "vite build --config vite.config.singlefile.ts",
     "build:desktop": "vite build --config vite.config.desktop.ts",
     "desktop:dev": "npm run build:desktop && npx --yes electron@35.1.5 .",
-    "desktop:mac": "npm run build:desktop && npx --yes electron-builder@26.0.12 --mac --config electron-builder.yml",
-    "desktop:win": "npm run build:desktop && npx --yes electron-builder@26.0.12 --win --config electron-builder.yml",
-    "desktop:all": "npm run build:singlefile && npm run build:desktop && npx --yes electron-builder@26.0.12 -mw --config electron-builder.yml",
+    "desktop:mac": "npm run build:desktop && npx --yes electron-builder@26.0.12 --mac --publish never --config electron-builder.yml",
+    "desktop:win": "npm run build:desktop && npx --yes electron-builder@26.0.12 --win --publish never --config electron-builder.yml",
+    "desktop:all": "npm run build:singlefile && npm run build:desktop && npx --yes electron-builder@26.0.12 -mw --publish never --config electron-builder.yml",
     "preview": "vite preview",
     "clean": "rm -rf dist dist-singlefile dist-desktop release server.js",
     "lint": "tsc --noEmit"

@@ -8,6 +8,7 @@ directories:
 asar: true
 npmRebuild: false
 electronVersion: "35.1.5"
+publish: null
 
 files:
   - dist-desktop/**/*
