@@ -1,0 +1,52 @@
+appId: com.danmureview.workbench
+productName: 弹幕审核
+copyright: Copyright © 2026 弹幕审核工作台
+
+directories:
+  output: release
+
+asar: true
+npmRebuild: false
+
+files:
+  - dist-desktop/**/*
+  - electron/main.cjs
+  - package.json
+  - "!**/node_modules/**"
+
+mac:
+  category: public.app-category.productivity
+  identity: null
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+    - target: zip
+      arch:
+        - arm64
+        - x64
+  artifactName: "弹幕审核-macOS-${arch}.${ext}"
+
+dmg:
+  title: "弹幕审核"
+
+win:
+  target:
+    - target: portable
+      arch:
+        - x64
+    - target: nsis
+      arch:
+        - x64
+
+portable:
+  artifactName: "弹幕审核-Windows绿色免安装版.exe"
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 弹幕审核
+  artifactName: "弹幕审核-Windows安装版.exe"

@@ -1,0 +1,8 @@
+{
+  "name": "弹幕审核",
+  "description": "跨平台（macOS \u0026 Windows）弹幕审核工具，可对弹幕文件进行预览、审核、修改、批注、单条删除并保存",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
