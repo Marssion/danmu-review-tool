@@ -24,7 +24,7 @@ mac:
       arch:
         - arm64
         - x64
-  artifactName: "弹幕审核-macOS-${arch}.${ext}"
+  artifactName: "DanmuReview-macOS-${arch}.${ext}"
 
 dmg:
   title: "弹幕审核"
@@ -40,7 +40,7 @@ win:
         - x64
 
 portable:
-  artifactName: "弹幕审核-Windows绿色免安装版.exe"
+  artifactName: "DanmuReview-Windows-Portable.exe"
 
 nsis:
   oneClick: false
@@ -48,4 +48,4 @@ nsis:
   createDesktopShortcut: true
   createStartMenuShortcut: true
   shortcutName: 弹幕审核
-  artifactName: "弹幕审核-Windows安装版.exe"
+  artifactName: "DanmuReview-Windows-Setup.exe"
