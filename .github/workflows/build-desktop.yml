@@ -22,10 +22,8 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install dependencies (skip Electron binary)
-        env:
-          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
-        run: npm install --no-audit --no-fund
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Build single-file offline HTML
         run: npm run build:singlefile
@@ -48,13 +46,17 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+      - name: Install dependencies & Electron builder
+        run: |
+          npm install --legacy-peer-deps --no-audit --no-fund
+          npm install --no-save --legacy-peer-deps --no-audit --no-fund electron@35.1.5 electron-builder@26.0.12
 
       - name: Build macOS desktop packages (Apple Silicon & Intel)
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-        run: npm run desktop:mac
+        run: |
+          npm run build:desktop
+          npx --no-install electron-builder --mac --config electron-builder.yml
 
       - name: Upload macOS artifacts
         uses: actions/upload-artifact@v4
@@ -76,11 +78,17 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+      - name: Install dependencies & Electron builder
+        run: |
+          npm install --legacy-peer-deps --no-audit --no-fund
+          npm install --no-save --legacy-peer-deps --no-audit --no-fund electron@35.1.5 electron-builder@26.0.12
 
       - name: Build Windows desktop packages
-        run: npm run desktop:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npm run build:desktop
+          npx --no-install electron-builder --win --config electron-builder.yml
 
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
