@@ -24,10 +24,6 @@ mac:
       arch:
         - arm64
         - x64
-    - target: zip
-      arch:
-        - arm64
-        - x64
   artifactName: "弹幕审核-macOS-${arch}.${ext}"
 
 dmg:

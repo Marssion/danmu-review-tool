@@ -2,6 +2,15 @@ name: Build Mac & Windows Desktop & Offline HTML
 
 on:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: '自动发布到 GitHub Release（生成审核员直接下载链接）'
+        type: boolean
+        default: true
+      release_tag:
+        description: '发布版本号（如 v1.0.0，每次发新版可改 v1.0.1）'
+        type: string
+        default: 'v1.0.0'
   push:
     tags:
       - 'v*'
@@ -35,7 +44,7 @@ jobs:
           path: dist-singlefile/弹幕审核-离线版.html
 
   build-mac:
-    name: Build macOS (.dmg & .zip)
+    name: Build macOS (.dmg)
     runs-on: macos-15-intel
     steps:
       - name: Checkout
@@ -62,9 +71,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: danmu-review-macos
-          path: |
-            release/*.dmg
-            release/*.zip
+          path: release/*.dmg
 
   build-win:
     name: Build Windows (Portable .exe & Installer)
@@ -94,12 +101,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: danmu-review-windows
-          path: |
-            release/*.exe
+          path: release/*.exe
 
   publish-release:
     name: Publish GitHub Release
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.publish_release == true
     needs: [build-singlefile, build-mac, build-win]
     runs-on: ubuntu-latest
     steps:
@@ -109,8 +115,14 @@ jobs:
           path: all-artifacts
           merge-multiple: true
 
-      - name: Create GitHub Release
+      - name: Create or Update GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          generate_release_notes: true
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag || 'v1.0.0' }}
+          name: 弹幕审核 ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag || 'v1.0.0' }}
+          body: |
+            ### 下载说明
+            - **通用离线版（最轻量，推荐）**：`弹幕审核-离线版.html` — Mac / Windows 均直接双击用浏览器打开。
+            - **macOS 客户端**：M 系列芯片下载 `arm64.dmg`，Intel 芯片下载 `x64.dmg`（首次打开右键图标选「打开」）。
+            - **Windows 客户端**：优先下载 `Windows绿色免安装版.exe`（双击即开，如遇拦截点「更多信息 → 仍要运行」）。
           files: all-artifacts/*
